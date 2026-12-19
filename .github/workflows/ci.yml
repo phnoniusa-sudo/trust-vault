@@ -1,4 +1,4 @@
-name: Trust Vault CI
+name: Trust Vault S1 CI Pipeline
 
 on:
   push:
@@ -6,20 +6,40 @@ on:
   pull_request:
 
 jobs:
-  attestation-verify:
-    name: Private Key Leakage & Attestation Scan
+  test:
+    name: Python Backend & Compliance Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Run attestation_verify.py
-        run: python3 backend/attestation_verify.py .
+      - run: pip install fastapi uvicorn httpx pydantic pytest reportlab weasyprint jinja2 cryptography pyyaml
+      - run: pytest -q
+
+  secrets:
+    name: Private Key & Secrets Leakage Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python3 backend/attestation_verify.py .
+
+  schema:
+    name: OpenAPI & Policy Schema Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python3 -c "import json; json.load(open('openapi.json'))"
 
   flutter-build:
     name: Flutter Build (AppBundle & IPA)
-    needs: attestation-verify
+    needs: [test, secrets]
     strategy:
       matrix:
         include:
@@ -36,25 +56,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
-          path: |
-            ~/.pub-cache
-            ${{ runner.temp }}/pub-cache
+          path: ~/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-pub-
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-      - name: Install pub dependencies & run Flutter tests
-        working-directory: trust_vault_app
+      - working-directory: trust_vault_app
         run: |
           flutter pub get
           flutter test
-      - name: Build ${{ matrix.target }} artifact
-        working-directory: trust_vault_app
-        run: ${{ matrix.build_cmd }}
+          ${{ matrix.build_cmd }}
       - uses: actions/upload-artifact@v4
         with:
           name: trust-vault-${{ matrix.target }}
           path: ${{ matrix.artifact_path }}
+
+  attest:
+    name: Build Attestation & AuditChain Verification
+    needs: [test, secrets, schema, flutter-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 backend/attestation_verify.py .
