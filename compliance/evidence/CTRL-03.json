@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-03",
+  "control_name": "Change Management via CI/CD",
+  "status": "Covered",
+  "date": "2026-12-19",
+  "owner": "Platform Engineering",
+  "auditchain_link": "auditchain://local/records/2",
+  "evidence_summary": ".github/workflows/ci.yml with attestation_verify.py & flutter-build"
+}

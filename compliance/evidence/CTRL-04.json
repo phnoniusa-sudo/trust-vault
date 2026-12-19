@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-04",
+  "control_name": "Oracle Cloud Daily Backups & Monthly Restore Tests",
+  "status": "Pending",
+  "date": "2026-12-19",
+  "owner": "Infrastructure Lead",
+  "auditchain_link": "auditchain://local/records/3",
+  "evidence_summary": "Backup runbook documented locally (no Oracle Cloud resource altered)"
+}

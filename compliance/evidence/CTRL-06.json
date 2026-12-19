@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-06",
+  "control_name": "Third-Party Vendor List with SOC 2 Status",
+  "status": "Covered",
+  "date": "2026-12-19",
+  "owner": "Vendor Risk Owner",
+  "auditchain_link": "auditchain://local/records/5",
+  "evidence_summary": "MoonPay, Brevo, GitHub, Oracle Cloud tracked with SOC 2 status"
+}

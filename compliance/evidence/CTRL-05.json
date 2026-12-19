@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-05",
+  "control_name": "Internal Security Training Documentation",
+  "status": "Pending",
+  "date": "2026-12-19",
+  "owner": "Compliance Owner",
+  "auditchain_link": "auditchain://local/records/4",
+  "evidence_summary": "Annual onboarding security curriculum outline prepared"
+}

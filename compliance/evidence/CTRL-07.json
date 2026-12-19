@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-07",
+  "control_name": "Penetration Test Evidence from Existing Scanner",
+  "status": "Covered",
+  "date": "2026-12-19",
+  "owner": "AppSec Lead",
+  "auditchain_link": "auditchain://local/records/6",
+  "evidence_summary": "scripts/attestation_verify.py + PolicyEngine MITRE ATT&CK test suite"
+}

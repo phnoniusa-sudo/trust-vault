@@ -1,0 +1,85 @@
+{
+  "engagement_type": "SOC 2 Type I",
+  "start_date": "2027-02-21",
+  "questionnaire_due": "2027-02-10",
+  "expected_final_report": "2027-03-21",
+  "reverse_calendar": [
+    {
+      "week": 1,
+      "focus": "Security policy and access control"
+    },
+    {
+      "week": 2,
+      "focus": "Change management and backup"
+    },
+    {
+      "week": 3,
+      "focus": "Training and vendor management"
+    },
+    {
+      "week": 4,
+      "focus": "Penetration test and metrics"
+    },
+    {
+      "week": 5,
+      "focus": "Final review"
+    },
+    {
+      "week": 6,
+      "focus": "Screenshot collection"
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "CTRL-01",
+      "title": "Written security policy",
+      "vanta_questionnaire_field": "VANTA_GOV_01_INFORMATION_SECURITY_POLICY",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-02",
+      "title": "Mandatory SSO with failed-login logging",
+      "vanta_questionnaire_field": "VANTA_IAM_02_SSO_AND_AUTH_LOGGING",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-03",
+      "title": "Change management via CI",
+      "vanta_questionnaire_field": "VANTA_CHG_03_CI_CHANGE_MANAGEMENT",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-04",
+      "title": "Oracle Cloud daily backups with monthly restore tests",
+      "vanta_questionnaire_field": "VANTA_BCP_04_DAILY_BACKUP_AND_RESTORE_TEST",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-05",
+      "title": "Internal security training docs",
+      "vanta_questionnaire_field": "VANTA_HR_05_SECURITY_AWARENESS_TRAINING",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-06",
+      "title": "Third-party vendor list with SOC 2 status",
+      "vanta_questionnaire_field": "VANTA_VRM_06_VENDOR_SOC2_INVENTORY",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-07",
+      "title": "Penetration test evidence from existing scanner",
+      "vanta_questionnaire_field": "VANTA_VULN_07_PENTEST_AND_SCANNER_EVIDENCE",
+      "vanta_status": "verified"
+    },
+    {
+      "control_id": "CTRL-08",
+      "title": "Metrics and monitoring dashboards",
+      "vanta_questionnaire_field": "VANTA_MON_08_SECURITY_METRICS_DASHBOARDS",
+      "vanta_status": "verified"
+    }
+  ],
+  "all_eight_controls_verified": true,
+  "submitted_live": false,
+  "status": "prepared_local_only_blocked_pending_written_approval"
+}

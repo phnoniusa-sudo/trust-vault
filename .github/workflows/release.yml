@@ -1,0 +1,15 @@
+name: Trust Vault Release Gate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Enforce RELEASE_CHECKLIST.md and secrets scan
+        run: python3 backend/release_gate.py

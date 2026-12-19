@@ -1,0 +1,17 @@
+name: Quarterly Access Review
+
+on:
+  schedule:
+    - cron: "0 9 1 1,4,7,10 *"  # 1st of Jan, Apr, Jul, Oct at 09:00 UTC
+  workflow_dispatch:
+
+jobs:
+  access-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate quarterly access review issue payload (local dry-run)
+        run: python3 -c "from pathlib import Path; from backend.access_review import generate_access_review_issue; generate_access_review_issue(Path('compliance/access_review_latest.json'))"

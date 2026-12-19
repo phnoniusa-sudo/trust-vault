@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-02",
+  "control_name": "Mandatory SSO with Failed-Login Logging",
+  "status": "Pending",
+  "date": "2026-12-19",
+  "owner": "IAM Owner",
+  "auditchain_link": "auditchain://local/records/1",
+  "evidence_summary": "AuditChain schema ready for auth_failed_login events"
+}

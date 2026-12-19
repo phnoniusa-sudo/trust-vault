@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-08",
+  "control_name": "Metrics & Monitoring Dashboards",
+  "status": "Covered",
+  "date": "2026-12-19",
+  "owner": "Reliability Lead",
+  "auditchain_link": "auditchain://local/records/7",
+  "evidence_summary": "dashboards/reputation_dashboard.py & /v1/compliance/status live metrics"
+}

@@ -1,0 +1,19 @@
+name: Weekly X Transparency Post (Free Tier)
+
+on:
+  schedule:
+    - cron: "0 17 * * 5"  # Fridays 17:00 UTC
+  workflow_dispatch:
+
+jobs:
+  x-post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run X Transparency Post (dry-run by default)
+        env:
+          X_POST_LIVE_APPROVED: "false"
+        run: python3 scripts/x_transparency_post.py --dry-run

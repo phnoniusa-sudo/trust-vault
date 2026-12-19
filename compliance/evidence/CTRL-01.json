@@ -1,0 +1,9 @@
+{
+  "control_id": "CTRL-01",
+  "control_name": "Written Information Security Policy",
+  "status": "Covered",
+  "date": "2026-12-19",
+  "owner": "Security Lead",
+  "auditchain_link": "auditchain://local/records/0",
+  "evidence_summary": "compliance/policies/security-policy.md (baseline drafted 2026-12-19)"
+}

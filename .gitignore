@@ -1,0 +1,11 @@
+venv/
+.dart_tool/
+**/.dart_tool/
+build/
+**/build/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+*.pyc
+auditchain_local.db

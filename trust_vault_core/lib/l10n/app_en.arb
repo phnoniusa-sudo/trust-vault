@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "Trust Vault",
+  "chainPolicySettings": "Chain Policy Settings",
+  "enablePqModeTitle": "Enable Post-Quantum Mode",
+  "backupRecoveryPhrase": "Backup Recovery Phrase",
+  "writtenDownConfirmation": "I have written these down",
+  "rpcFallbackActive": "RPC fallback active",
+  "rateLimitReached": "Request rate limit reached. Please wait before retrying.",
+  "farsiAppendixPolicy": "HELD pending explicit written confirmation; all deliverables remain English only."
+}

@@ -1,0 +1,60 @@
+name: Trust Vault CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  attestation-verify:
+    name: Private Key Leakage & Attestation Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run attestation_verify.py
+        run: python3 backend/attestation_verify.py .
+
+  flutter-build:
+    name: Flutter Build (AppBundle & IPA)
+    needs: attestation-verify
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: appbundle
+            build_cmd: flutter build appbundle --release
+            artifact_path: trust_vault_core/build/app/outputs/bundle/release/*.aab
+          - os: macos-latest
+            target: ipa
+            build_cmd: flutter build ipa --no-codesign
+            artifact_path: trust_vault_core/build/ios/ipa/*.ipa
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            ${{ runner.temp }}/pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install pub dependencies & run Flutter tests
+        working-directory: trust_vault_core
+        run: |
+          flutter pub get
+          flutter test
+      - name: Build ${{ matrix.target }} artifact
+        working-directory: trust_vault_core
+        run: ${{ matrix.build_cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trust-vault-${{ matrix.target }}
+          path: ${{ matrix.artifact_path }}
