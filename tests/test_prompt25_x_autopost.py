@@ -7,7 +7,7 @@ from backend.x_transparency_post import FREE_TIER_DAILY_LIMIT, simulate_x_post
 
 
 def test_x_autopost_workflow_and_simulation():
-    wf_path = Path("/workspace/trust-vault/.github/workflows/x-transparency-post.yml")
+    wf_path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "x-transparency-post.yml"
     wf = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
     # PyYAML parses 'on' as True in YAML 1.1
     on_block = wf.get("on") or wf.get(True)

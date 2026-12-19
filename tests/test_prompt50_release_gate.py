@@ -5,7 +5,7 @@ from backend.release_gate import evaluate_release_gate
 
 def test_release_gate_blocks_unchecked_checklist_and_blocks_failing_secrets_scan(tmp_path):
     # 1. Repo RELEASE_CHECKLIST.md has all checkboxes unchecked -> release blocked
-    repo_root = Path("/workspace/trust-vault")
+    repo_root = Path(__file__).resolve().parents[1]
     res_repo = evaluate_release_gate(repo_root / "RELEASE_CHECKLIST.md", repo_root)
     assert res_repo["allowed"] is False
     assert res_repo["unchecked_count"] >= 6

@@ -6,7 +6,7 @@ from backend.access_review import REQUIRED_SERVICES, generate_access_review_issu
 
 
 def test_quarterly_access_review_cron_and_issue_include_all_six_services(tmp_path):
-    wf = yaml.safe_load(Path("/workspace/trust-vault/.github/workflows/quarterly-access-review.yml").read_text(encoding="utf-8"))
+    wf = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github" / "workflows" / "quarterly-access-review.yml").read_text(encoding="utf-8"))
     on_block = wf.get("on") or wf.get(True)
     assert on_block["schedule"][0]["cron"] == "0 9 1 1,4,7,10 *"
 

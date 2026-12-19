@@ -31,7 +31,7 @@ def evaluate_release_gate(
 
 
 def main() -> int:
-    root = Path("/workspace/trust-vault")
+    root = Path(__file__).resolve().parents[1]
     res = evaluate_release_gate(root / "RELEASE_CHECKLIST.md", root)
     if not res["allowed"]:
         print("RELEASE BLOCKED:", "; ".join(res["reasons"]))

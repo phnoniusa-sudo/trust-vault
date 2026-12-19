@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 def test_incident_response_plan_covers_all_required_severities_scenarios_and_auditchain_events():
-    text = Path("/workspace/trust-vault/compliance/incident_response.md").read_text(encoding="utf-8")
+    text = (Path(__file__).resolve().parents[1] / "compliance" / "incident_response.md").read_text(encoding="utf-8")
     for required in [
         "SEV-1", "SEV-2", "SEV-3", "SEV-4",
         "incident_sev1_critical", "incident_sev2_high", "incident_sev3_medium", "incident_sev4_low",

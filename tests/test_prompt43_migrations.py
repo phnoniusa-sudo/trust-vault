@@ -1,3 +1,4 @@
+from pathlib import Path
 """Prompt 43 acceptance tests — Alembic rollback & re-apply preserves identical AuditChain hashes."""
 import json
 import sqlite3
@@ -22,7 +23,7 @@ def _read_hashes(db_path):
 
 def test_alembic_rollback_and_reapply_produces_hash_identical_auditchain(tmp_path):
     db_file = tmp_path / "migration_test.db"
-    cfg = Config("/workspace/trust-vault/alembic.ini")
+    cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
     cfg.set_main_option("sqlalchemy.url", f"sqlite:///{db_file}")
 
     # Apply all migrations

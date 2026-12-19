@@ -23,7 +23,7 @@ def export_openapi_snapshot(snapshot_path: Path) -> dict:
 
 
 def main() -> int:
-    snap = Path("/workspace/trust-vault/openapi.json")
+    snap = Path(__file__).resolve().parents[1] / "openapi.json"
     if not verify_openapi_snapshot(snap):
         print("SCHEMA_CHECK FAILED: live FastAPI OpenAPI schema differs from committed openapi.json")
         return 1

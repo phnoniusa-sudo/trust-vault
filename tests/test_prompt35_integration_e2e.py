@@ -37,7 +37,7 @@ def test_e2e_seed_to_pq_signed_solana_policy_approval_under_30s():
 
 
 def test_ci_yml_wires_required_test_and_flutter_jobs():
-    ci = yaml.safe_load(Path("/workspace/trust-vault/ci.yml").read_text(encoding="utf-8"))
+    ci = yaml.safe_load((Path(__file__).resolve().parents[1] / "ci.yml").read_text(encoding="utf-8"))
     assert "test" in ci["jobs"]
     assert "flutter-build" in ci["jobs"]
     assert "test" in ci["jobs"]["flutter-build"]["needs"]

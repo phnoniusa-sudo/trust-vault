@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-BASELINE_VENDORS_PATH = Path("/workspace/trust-vault/compliance/vendors.md")
+BASELINE_VENDORS_PATH = Path(__file__).resolve().parents[1] / "compliance" / "vendors.md"
 
 
 def parse_baseline_vendors(vendors_md_path: Path = BASELINE_VENDORS_PATH) -> dict[str, str]:

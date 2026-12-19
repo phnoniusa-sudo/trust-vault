@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-TEMPLATE_PATH = Path("/workspace/trust-vault/compliance/strategy_review_template.md")
+TEMPLATE_PATH = Path(__file__).resolve().parents[1] / "compliance" / "strategy_review_template.md"
 
 
 def evaluate_conversion_issue(

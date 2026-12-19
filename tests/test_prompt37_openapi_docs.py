@@ -18,7 +18,7 @@ def test_swagger_docs_redoc_and_openapi_snapshot_drift_detection(tmp_path):
         assert path in schema["paths"]
 
     # Committed openapi.json matches live schema
-    repo_snap = Path("/workspace/trust-vault/openapi.json")
+    repo_snap = Path(__file__).resolve().parents[1] / "openapi.json"
     assert verify_openapi_snapshot(repo_snap) is True
 
     # Modified snapshot fails CI schema check

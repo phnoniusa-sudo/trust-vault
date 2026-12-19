@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def test_compliance_folder_has_all_eight_controls_with_evidence_and_roadmap():
-    comp = Path("/workspace/trust-vault/compliance")
+    comp = Path(__file__).resolve().parents[1] / "compliance"
     readme = (comp / "README.md").read_text(encoding="utf-8")
     roadmap = (comp / "SOC2-TYPE-I-ROADMAP.md").read_text(encoding="utf-8")
 

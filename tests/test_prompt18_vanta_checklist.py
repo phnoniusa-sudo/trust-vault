@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def test_vanta_checklist_has_eight_items_each_mapped_to_questionnaire_field():
-    data = json.loads(Path("/workspace/trust-vault/compliance/vanta_checklist.json").read_text(encoding="utf-8"))
+    data = json.loads((Path(__file__).resolve().parents[1] / "compliance" / "vanta_checklist.json").read_text(encoding="utf-8"))
     assert data["oracle_cloud_resources_modified"] is False
     items = data["items"]
     assert len(items) == 8

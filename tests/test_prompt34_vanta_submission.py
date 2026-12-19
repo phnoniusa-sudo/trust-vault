@@ -6,8 +6,8 @@ from backend.vanta_submission import prepare_vanta_type1_package
 
 
 def test_vanta_type1_submission_package_verifies_all_eight_controls_and_blocks_live_submit():
-    checklist = Path("/workspace/trust-vault/compliance/vanta_checklist.json")
-    out = Path("/workspace/trust-vault/compliance/vanta_type1_submission.json")
+    checklist = Path(__file__).resolve().parents[1] / "compliance" / "vanta_checklist.json"
+    out = Path(__file__).resolve().parents[1] / "compliance" / "vanta_type1_submission.json"
 
     pkg = prepare_vanta_type1_package(checklist, out, mark_all_verified_for_preflight=True, submit_live=False)
     assert out.exists()
