@@ -2,7 +2,7 @@ name: Trust Vault CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, release]
   pull_request:
 
 jobs:
@@ -26,11 +26,11 @@ jobs:
           - os: ubuntu-latest
             target: appbundle
             build_cmd: flutter build appbundle --release
-            artifact_path: trust_vault_core/build/app/outputs/bundle/release/*.aab
+            artifact_path: trust_vault_app/build/app/outputs/bundle/release/*.aab
           - os: macos-latest
             target: ipa
             build_cmd: flutter build ipa --no-codesign
-            artifact_path: trust_vault_core/build/ios/ipa/*.ipa
+            artifact_path: trust_vault_app/build/ios/ipa/*.ipa
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -47,12 +47,12 @@ jobs:
           channel: stable
           cache: true
       - name: Install pub dependencies & run Flutter tests
-        working-directory: trust_vault_core
+        working-directory: trust_vault_app
         run: |
           flutter pub get
           flutter test
       - name: Build ${{ matrix.target }} artifact
-        working-directory: trust_vault_core
+        working-directory: trust_vault_app
         run: ${{ matrix.build_cmd }}
       - uses: actions/upload-artifact@v4
         with:
