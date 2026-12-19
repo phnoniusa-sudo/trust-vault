@@ -1,0 +1,8 @@
+OpenAPI snapshot verification
+Branch: release
+Commit: 8ecb4dd531624f699446259a2ee3e25ab6ff0789
+Command: ./venv/bin/python -m backend.schema_check
+Result: SCHEMA_CHECK PASSED: openapi.json matches live FastAPI schema
+Exit code: 0
+Verification timestamp: 2026-12-19 06:17 ET (2026-12-19T11:17:06Z)
+Scope: local release branch only. This branch has not been pushed to GitHub.

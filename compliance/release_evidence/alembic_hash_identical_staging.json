@@ -1,0 +1,33 @@
+{
+  "database": "/workspace/trust-vault/staging/release/auditchain_release.db",
+  "engine": "local SQLite staging, not Oracle Cloud",
+  "hash_identical": true,
+  "record_count": 2,
+  "hashes_before": [
+    "fb4ee2f983e975bce69a6586c9a5b13c17ec0effdb9e847ef3ba7a9e553a4955",
+    "dbd6c9dcdf3bb33fee6f2ef8a060a1fc7602ba1d348340378f9a04368059ab68"
+  ],
+  "hashes_after_rollback": [
+    "fb4ee2f983e975bce69a6586c9a5b13c17ec0effdb9e847ef3ba7a9e553a4955",
+    "dbd6c9dcdf3bb33fee6f2ef8a060a1fc7602ba1d348340378f9a04368059ab68"
+  ],
+  "hashes_after_reapply": [
+    "fb4ee2f983e975bce69a6586c9a5b13c17ec0effdb9e847ef3ba7a9e553a4955",
+    "dbd6c9dcdf3bb33fee6f2ef8a060a1fc7602ba1d348340378f9a04368059ab68"
+  ],
+  "alembic_version_before": [
+    [
+      "0002"
+    ]
+  ],
+  "alembic_version_after_rollback": [
+    [
+      "0001"
+    ]
+  ],
+  "alembic_version_after_reapply": [
+    [
+      "0002"
+    ]
+  ]
+}

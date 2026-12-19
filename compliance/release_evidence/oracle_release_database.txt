@@ -1,0 +1,7 @@
+Oracle Cloud release database
+Status: not provisioned.
+Reason: this prompt says to prepare everything locally and in staging and not to deploy anything external yet. Provisioning an Oracle Cloud database is an external cloud change and remains held until explicit written owner approval.
+Local staging substitute: staging/release/auditchain_release.db
+Alembic migrations 0001 and 0002 were applied to that local staging database.
+Hash-identical verification on the local staging database: passed. See alembic_hash_identical_staging.json.
+This does not satisfy the Oracle Cloud release-database requirement.

@@ -1,0 +1,12 @@
+CI status for the local release branch
+Branch: release
+Commit: 8ecb4dd531624f699446259a2ee3e25ab6ff0789
+GitHub Actions: not run. The release branch was not pushed, and no Trust Vault GitHub repository was created.
+Passing workflow run URLs: none
+
+Local checks on the release branch, 2026-12-19 06:17 ET:
+- test: pytest 44 passed. Flutter test 13 passed.
+- secrets: secrets_check.py passed with 0 hardcoded secrets. attestation_verify.py passed with 0 private-key leakage findings.
+- schema: schema_check.py passed. openapi.json matches the live FastAPI schema.
+- flutter-build: not green. `flutter build appbundle --release` reported: Target file "lib/main.dart" not found. No .aab or .ipa was produced. trust_vault_core is a Flutter package, not an application.
+- attest: local attestation_verify.py passed. The GitHub attest job did not run.
